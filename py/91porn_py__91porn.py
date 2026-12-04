@@ -11,12 +11,20 @@ sys.path.append('..')
 from base.spider import Spider
 
 class Spider(Spider):
+    # ========= 登录 Cookie（可选）=========
+    # 站点规定：发布不满 7 天的视频仅限登录用户观看。
+    # 浏览器登录后，在 F12 控制台输入 document.cookie 回车，右键 Copy string contents，
+    # 把整串内容粘贴到下面的引号里（必须是同一行、整串，不要拆成字典）。
+    # 也可以不改这里，改在 TVBox 配置的 ext 里传：整串 Cookie，或 {"cookie": "...", "host": "https://a.91kp.net/"}
+    # 注意：Cookie 是登录凭证，不要把填了 Cookie 的文件放到公开仓库。
+    LOGIN_COOKIE = 'ga=ZJZpZ%5E0c8f_tEf_mnGm-PV_4ehgSrOfDRB9EOojTJuen1sJU-V-vGJ7L1ZsA; _ga=GA1.1.1153386304.1796289044; 91username=fc75dYrqfMH7EinssfSpahvFFsLeg6hQxJvsDLUrn2JeMzv-dA; CLIPSHARE=46350559bc675597bd49f54e8cba3eaf; DUID=eeefoDgUxJxWMKdieeiz_OlEddU8fEHWQ3PFxiejqKXSdrW-1A; SUID=2f3f72muss4fCO0v4FqzPUMKCVIKaKnzuVKLJ9dpPCzX5VKDFw; USERNAME=5a49xcqordNmd6YsqwPw-Sb8cIz2LeLm98uuuNLd41dlT_kC8g; EMAILVERIFIED=no; school=9312E_F8LUxn6CSjQ9MsfstCetDayVcI66l5-ok; level=32ccJzYX6IYae5s3z9BTaSEsnq0-5BajUAEDQyGM; LOGIN_DEVICE_TOKEN=bc3bHC1Tj1fmv6CNbCM6-6TNmf4Akop8I5nsHUQtHoKD-WDCFtjCehcXCzNeJa-11LmMLcJEonUS3OXTSw; country_bean=efe00wI-woVyBQh5MrxZFETKo9zKao9AuAr899D7; _ga_K5S02BRGF0=GS2.1.s1796362187$o2$g1$t1796362202$j45$l0$h0'
+
     def __init__(self):
         self.name = '91pron'
         # 定义主域名列表，按优先级排序，请求失败时会自动轮询尝试下一个
         self.hosts = [
-            'https://a.91kp.net/',
             'https://0708.fs708.com/',
+            'https://a.91kp.net/',
             'https://91porn.com/'
         ]
         self.host = self.hosts[0]  # 默认使用第一个有效域名
@@ -38,7 +46,7 @@ class Spider(Spider):
         self.session = requests.Session()
         
         # 3. 设置基础初始化 Cookie
-        self.cookies = {'IPSHARE=3a4e6a3ed45e94712383276f8b1fbb04; ga=ZJZpZ%5E0c8f_tEf_mnGm-PV_4ehgSrOfDRB9EOojTJuen1sJU-V-vGJ7L1ZsA; _ga=GA1.1.1153386304.1796289044; 91username=fc75dYrqfMH7EinssfSpahvFFsLeg6hQxJvsDLUrn2JeMzv-dA; DUID=1552gRyIzOR1UuwXCP3ilGRfW_eKOgwund9Ghh8K9ngTs0pRUA; SUID=ef40n594kD273pYeNIhDCguJ_4thnr-pP-65DTS81_9sDeJLKw; USERNAME=3cb25kKdgfz3I4ob2exhkmwtt90Kjbcj77uY-_OmGbvwVVgavw; EMAILVERIFIED=no; school=6a10mgRV2EfH9e3CKN7LtJqILJoUuK-azt7gaSE; level=06edc6GCslE3eUZHHgUP4UvQAFCavo1EnsHSn-Be; LOGIN_DEVICE_TOKEN=2888bHPppMAumwwARvgSq3-mFT65ovEW3uLMJ0lxtWwnYjAZPr7c_tgclSZ1EiVXGuo2l6M7D3LSc3Kbew; country_bean=6bcdf4S7dS-9VMy6Zc2DlvYTtZtJdl6nJBnpAOQ0; _ga_K5S02BRGF0=GS2.1.s1796289044$o1$g1$t1796289128$j50$l0$h0',
+        self.cookies = {
             'language': 'cn_CN', 
             'over18': '1',
             'CLIPSHARE': '1'
@@ -64,8 +72,40 @@ class Spider(Spider):
     def getName(self):
         return self.name
 
+    def _apply_cookie_string(self, raw):
+        """把 "a=1; b=2" 这种整串 Cookie 拆开写进 session"""
+        n = 0
+        for kv in str(raw or '').split(';'):
+            kv = kv.strip()
+            if '=' not in kv:
+                continue
+            k, v = kv.split('=', 1)
+            k, v = k.strip(), v.strip()
+            if k:
+                self.session.cookies.set(k, v)
+                n += 1
+        return n
+
     def init(self, extend=""):
-        pass
+        raw = self.LOGIN_COOKIE
+        ext = (extend or '').strip()
+        if ext:
+            if ext.startswith('{'):
+                try:
+                    o = json.loads(ext)
+                    raw = o.get('cookie') or raw
+                    h = (o.get('host') or '').strip()
+                    if h.startswith('http'):
+                        h = h.rstrip('/') + '/'
+                        self.hosts = [h] + [x for x in self.hosts if x != h]
+                        self.host = self.hosts[0]
+                        self.headers['Referer'] = self.host
+                except Exception:
+                    pass
+            elif '=' in ext and not ext.startswith('http'):
+                raw = ext
+        if raw:
+            self._apply_cookie_string(raw)
 
     def isVideoFormat(self, url):
         return any(ext in (url or '').lower() for ext in ['.m3u8', '.mp4', '.ts'])
