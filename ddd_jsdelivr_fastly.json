@@ -327,6 +327,18 @@
       "group": "成人",
       "timeout": 15
     },
+   {
+      "key": "91porn_py",
+      "name": "91porn cookies",
+      "type": 3,
+      "api": "https://fastly.jsdelivr.net/gh/lynn19840216/yf2025@adjusting/py/91porn cookies.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "group": "成人",
+      "timeout": 15
+    },
     {
       "key": "91porna_py",
       "name": "91porna",
