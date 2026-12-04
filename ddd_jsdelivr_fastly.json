@@ -328,8 +328,8 @@
       "timeout": 15
     },
    {
-      "key": "91porn_py",
-      "name": "91porn_cookies",
+      "key": "91porncookiespy",
+      "name": "91porncookies",
       "type": 3,
       "api": "https://fastly.jsdelivr.net/gh/lynn19840216/yf2025@adjusting/py/91porncookies.py",
       "searchable": 1,
