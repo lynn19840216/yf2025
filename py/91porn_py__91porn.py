@@ -38,7 +38,7 @@ class Spider(Spider):
         self.session = requests.Session()
         
         # 3. 设置基础初始化 Cookie
-        self.cookies = {
+        self.cookies = {'IPSHARE=3a4e6a3ed45e94712383276f8b1fbb04; ga=ZJZpZ%5E0c8f_tEf_mnGm-PV_4ehgSrOfDRB9EOojTJuen1sJU-V-vGJ7L1ZsA; _ga=GA1.1.1153386304.1796289044; 91username=fc75dYrqfMH7EinssfSpahvFFsLeg6hQxJvsDLUrn2JeMzv-dA; DUID=1552gRyIzOR1UuwXCP3ilGRfW_eKOgwund9Ghh8K9ngTs0pRUA; SUID=ef40n594kD273pYeNIhDCguJ_4thnr-pP-65DTS81_9sDeJLKw; USERNAME=3cb25kKdgfz3I4ob2exhkmwtt90Kjbcj77uY-_OmGbvwVVgavw; EMAILVERIFIED=no; school=6a10mgRV2EfH9e3CKN7LtJqILJoUuK-azt7gaSE; level=06edc6GCslE3eUZHHgUP4UvQAFCavo1EnsHSn-Be; LOGIN_DEVICE_TOKEN=2888bHPppMAumwwARvgSq3-mFT65ovEW3uLMJ0lxtWwnYjAZPr7c_tgclSZ1EiVXGuo2l6M7D3LSc3Kbew; country_bean=6bcdf4S7dS-9VMy6Zc2DlvYTtZtJdl6nJBnpAOQ0; _ga_K5S02BRGF0=GS2.1.s1796289044$o1$g1$t1796289128$j50$l0$h0',
             'language': 'cn_CN', 
             'over18': '1',
             'CLIPSHARE': '1'
