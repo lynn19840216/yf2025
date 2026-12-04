@@ -17,7 +17,7 @@ class Spider(Spider):
     # 把整串内容粘贴到下面的引号里（必须是同一行、整串，不要拆成字典）。
     # 也可以不改这里，改在 TVBox 配置的 ext 里传：整串 Cookie，或 {"cookie": "...", "host": "https://a.91kp.net/"}
     # 注意：Cookie 是登录凭证，不要把填了 Cookie 的文件放到公开仓库。
-    LOGIN_COOKIE = 'ga=ZJZpZ%5E0c8f_tEf_mnGm-PV_4ehgSrOfDRB9EOojTJuen1sJU-V-vGJ7L1ZsA; _ga=GA1.1.1153386304.1796289044; 91username=fc75dYrqfMH7EinssfSpahvFFsLeg6hQxJvsDLUrn2JeMzv-dA; CLIPSHARE=46350559bc675597bd49f54e8cba3eaf; DUID=eeefoDgUxJxWMKdieeiz_OlEddU8fEHWQ3PFxiejqKXSdrW-1A; SUID=2f3f72muss4fCO0v4FqzPUMKCVIKaKnzuVKLJ9dpPCzX5VKDFw; USERNAME=5a49xcqordNmd6YsqwPw-Sb8cIz2LeLm98uuuNLd41dlT_kC8g; EMAILVERIFIED=no; school=9312E_F8LUxn6CSjQ9MsfstCetDayVcI66l5-ok; level=32ccJzYX6IYae5s3z9BTaSEsnq0-5BajUAEDQyGM; LOGIN_DEVICE_TOKEN=bc3bHC1Tj1fmv6CNbCM6-6TNmf4Akop8I5nsHUQtHoKD-WDCFtjCehcXCzNeJa-11LmMLcJEonUS3OXTSw; country_bean=efe00wI-woVyBQh5MrxZFETKo9zKao9AuAr899D7; _ga_K5S02BRGF0=GS2.1.s1796362187$o2$g1$t1796362202$j45$l0$h0'
+    LOGIN_COOKIE = 'ga=dL1tq%5Ea73ezBOczLH9mDI0f0DaAT-q2QbbyjdozKP-2wpBw324ICVzDuzUng; _ga=GA1.1.1595306136.1792993091; language=cn_CN; evercookie_etag=undefined; evercookie_cache=undefined; 91username=a4ce1JHXx6bb3iwYLfFOPiGkexZHToSNWfjz1yaYi5vxtPXbhQ; CLIPSHARE=fb56f55bbcc0376bf968d6ccaf22784f; DUID=82c7OsG5Vs8LiqGaRlSCp4XssN7SkZBhwxJf_D8Tb2SOdUunpQ; SUID=3c59BUdHygo7mDGoJmrgNkUfx6pwgx2Y2MIHnzf74GNbdAXm3w; USERNAME=aee8HN4hdNFnmC39MmbUReVFgMOa8D6LyzAJGO0rZNKkGMIX7A; EMAILVERIFIED=no; school=8203V02sz1boHE76dQ8KbA6FwZVzOAPFSRWE_pA; level=d33a23Qs2iRbm1BFDT0lcO8Nu5Rcl8gCMzpacftp; LOGIN_DEVICE_TOKEN=dbfaDxpkJCx75-rEu6zuM9uG6MWO6yVc9AlDVlwHpP5M800kVsh2acsChNQATMeAZ3MHpxuqy2kMIvEy_A; _ga_K5S02BRGF0=GS2.1.s1796362104$o4$g1$t1796362130$j34$l0$h0'
 
     def __init__(self):
         self.name = '91pron'
